@@ -24,8 +24,9 @@ The app has two screens, served by the same address:
 Both ask for the passphrase the first time. Sign in through the browser's own prompt. Do not put the
 passphrase in the address (`http://dm:secret@host/dm`): the page then loads but does not respond.
 
-The projector shows only the map, and only what you reveal. At the start of a session that is
-nothing. Open `/player` before you frame anything on the DM screen: the projector reports its shape to
+The projector shows only the map, and only what you reveal, with a compass rose in its top left corner
+so the players know which way is north (the top of the map). At the start of a session that is nothing
+but the rose. Open `/player` before you frame anything on the DM screen: the projector reports its shape to
 the DM screen, and the frame you draw takes that shape.
 
 ### The DM screen
@@ -46,7 +47,8 @@ whichever tab is up. The bar across the top is in view all the time:
 - **↻ Turn** turns the projector's picture of the map a quarter turn clockwise, for a table the players
   sit around; press it again for the next quarter. The Player view box on your map turns with it, about
   its middle, so the squares on the table keep their size, and its heavier edge is the top of the
-  projector's screen.
+  projector's screen. The compass rose in the projector's top left corner turns with the map, so N
+  always points to the top of the map, and E, S and W stay readable whichever way it is turned.
 - **Remember size** keeps the size of the projector's view, in squares. On another map, **Use 18×10**
   (the size you remembered) sizes the view to the same squares, so a square on the table stays the
   size of a miniature's base from map to map. A map smaller than the view shows at that size, with dark

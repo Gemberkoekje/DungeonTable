@@ -665,6 +665,13 @@ table follow from that, both on `SessionState` and saved as additive fields of `
   with a heavier edge for the top of their screen. A turn turns the view about its own middle, on this
   map and on every map set aside, so the scale does not change: a square on the table stays the size
   it was. The picture over the map turns on its own (above).
+- **A compass rose says which way north is** (`PlayerCompass`), in the stage's top left corner, outside
+  the turned box so it keeps its corner, turning its own drawing by `PlayerTurns` instead. North is the
+  top of the map: maps are drawn that way and carry no north of their own, so there is nothing to
+  configure. All four letters are drawn, because at a turned table the question is which side is east
+  and which is west, and each stays upright on the screen as it goes round: on its side an N reads as a
+  Z, and upside down a W reads as an M. It is drawn only while a map is, and the picture over the map
+  covers it.
 - **A size in squares, remembered** (`RememberedView`): the size of the view in grid squares across and
   down the projector's own screen, so a turn does not change it. Used on another map, the squares
   across hold the scale and the squares down follow the screen's shape (`MapFraming.AtSize`); the view
