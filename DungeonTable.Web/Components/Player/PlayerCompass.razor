@@ -1,0 +1,81 @@
+@using System.Globalization
+@*
+    Which way is north, in the projector's top left corner. North is the top of the map, so the rose
+    turns with the map when the DM turns the projector (SessionState.PlayerTurns): one quarter turn and
+    north points right.
+
+    All four letters, not only N: at a table that has been turned once or twice, which side is east
+    and which is west is the question, and N alone leaves it to the players to work out.
+
+    It sits outside the turned box and turns its own drawing, so it keeps its corner of the screen
+    whichever way the map is turned. Each letter goes round with the map but stays upright on the
+    screen: on its side an N reads as a Z, and upside down a W reads as an M.
+*@
+
+<style>
+    /* A share of the projector, not pixels, as the picture over the map is: about a tenth of the
+       screen's shorter side. The dark disc lets the letters read over black fog and parchment floor
+       alike. Nothing here takes the mouse. */
+    .player-compass {
+        position: absolute;
+        top: 2cqmin;
+        left: 2cqmin;
+        width: max(4.5rem, 11cqmin);
+        height: max(4.5rem, 11cqmin);
+        pointer-events: none;
+    }
+</style>
+
+<svg class="player-compass" viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="@Label">
+    <circle r="48" fill="#05060a" fill-opacity="0.72" stroke="#5a5044" stroke-width="1.5" />
+    <g transform="rotate(@Degrees)">
+        <polygon points="0,-24 5,-5 24,0 5,5 0,24 -5,5 -24,0 -5,-5" fill="#cfc7b5" />
+        <polygon points="0,-24 5,-5 -5,-5" fill="#f5c542" />
+    </g>
+    @* Written out, not in a loop: in a code block Razor takes a text tag for its own. *@
+    <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700"
+       fill="#cfc7b5" stroke="#05060a" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">
+        <text x="@X(North)" y="@Y(North)" dominant-baseline="central" fill="#f5c542">N</text>
+        <text x="@X(East)" y="@Y(East)" dominant-baseline="central">E</text>
+        <text x="@X(South)" y="@Y(South)" dominant-baseline="central">S</text>
+        <text x="@X(West)" y="@Y(West)" dominant-baseline="central">W</text>
+    </g>
+</svg>
+
+@code {
+    // How far from the middle the letters stand, in the rose's own units: it is 100 across.
+    private const int LetterRadius = 35;
+
+    // The map's sides, clockwise from north, as its quarter turns count. North is drawn in the
+    // pointer's gold, the rest in the map's parchment.
+    private const int North = 0;
+    private const int East = 1;
+    private const int South = 2;
+    private const int West = 3;
+
+    private static readonly string[] NorthIs = { "up", "to the right", "down", "to the left" };
+
+    /// <summary>
+    /// How many quarter turns clockwise the projector's map is turned, as
+    /// <c>SessionState.PlayerTurns</c> says. Any whole number is taken round the four.
+    /// </summary>
+    [Parameter]
+    public int Turns { get; set; }
+
+    private int Quarter => ((Turns % 4) + 4) % 4;
+
+    private int Degrees => Quarter * 90;
+
+    private string Label => "Compass: north is " + NorthIs[Quarter];
+
+    // Where a side's letter stands on the screen: on the side of the screen that side of the map is
+    // turned to, up, right, down or left.
+    private int ScreenSide(int side) => (side + Quarter) % 4;
+
+    private string X(int side) => N(ScreenSide(side) switch { 1 => LetterRadius, 3 => -LetterRadius, _ => 0 });
+
+    private string Y(int side) => N(ScreenSide(side) switch { 0 => -LetterRadius, 2 => LetterRadius, _ => 0 });
+
+    private static string N(int value) => value.ToString(CultureInfo.InvariantCulture);
+}

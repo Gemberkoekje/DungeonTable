@@ -162,6 +162,13 @@
     </div>
     </div>
 
+    @* Which way is north: the top of the map, turned with it. Outside the turned box, so it keeps its
+       corner of the screen; over the map and under the picture, and only while there is a map. *@
+    @if (showing)
+    {
+        <PlayerCompass Turns="Session.PlayerTurns" />
+    }
+
     @* The DM's picture, laid over the map. Inside the stage so fullscreen covers it, and after the
        canvas so it stacks above it without either knowing about the other. *@
     @* ImageId needs the "@": Razor reads an unprefixed attribute value as a *literal string* for a
